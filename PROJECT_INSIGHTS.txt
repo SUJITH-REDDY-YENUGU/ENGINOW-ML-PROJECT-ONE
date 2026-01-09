@@ -1,0 +1,11 @@
+
+---
+
+## Project Insights (Simple)
+
+- People with higher income and higher time website spending scores are more likely to make purchases.  
+- Age plays a role: young adults and middle‑aged customers tend to buy more than teens or seniors.   
+- Random Forest gave the best accuracy among the models we tried, while Logistic Regression is easier to interpret.  
+- These insights can help businesses focus marketing on the right groups, design loyalty programs, and improve customer retention.  
+
+---
