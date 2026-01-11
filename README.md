@@ -1,21 +1,5 @@
 
----
-
-## 📄 requirements.txt
-```txt
-pandas
-numpy
-scikit-learn
-matplotlib
-seaborn
-joblib
-```
-
-
-
-## 📄 README.md
-```markdown
-# Customer Purchase Prediction Project
+# 🛒 Customer Purchase Prediction Project
 
 ## 📌 Overview
 This project predicts whether a customer will make a purchase based on demographic, behavioral, and engagement features.  
@@ -32,9 +16,9 @@ project/
 │   └── processed/          # Cleaned + engineered dataset, scalers, encoders
 │
 ├── notebooks/
-│   ├── 01_data_eda.ipynb   # Exploratory Data Analysis
-│   ├── 02_preprocessing.ipynb # Cleaning + Feature Engineering
-│   └── 03_modeling.ipynb   # Model training + evaluation
+│   ├── 01_data_eda.ipynb       # Exploratory Data Analysis
+│   ├── 02_preprocessing.ipynb  # Cleaning + Feature Engineering
+│   └── 03_modeling.ipynb       # Model training + evaluation
 │
 ├── models/                 # Saved trained models (.pkl)
 ├── results/                # Metrics and evaluation reports
@@ -51,7 +35,7 @@ project/
    ```bash
    pip install -r requirements.txt
    ```
-3. run main.py as they are saved here already.
+3. Run `main.py` to load the saved models and generate predictions.
 
 ---
 
@@ -81,10 +65,49 @@ It applies preprocessing to new input data and prints the prediction.
 
 ---
 
-
-
-FINALLY HERE MY END TO END FLOW CHANGING SOME FLOW ACCORDING TO MYSELF
-
+## 🔗 End-to-End Flow
+```
 data/raw → notebooks/01_data_eda.ipynb → notebooks/02_preprocessing.ipynb 
 → data/processed → notebooks/03_modeling.ipynb → models/ + results/ 
 → main.py (prediction)
+```
+
+---
+
+## 🌐 Deployment
+
+### ⚡ FastAPI Backend (Hugging Face Spaces)
+The trained model is served via a FastAPI backend deployed on Hugging Face Spaces.  
+- **API Endpoint:**  
+  `https://Sujith2121-fastapi-enginow-ml-project-one-serving.hf.space/predict` [(sujith2121-fastapi-enginow-ml-project-one-serving.hf.space in Bing)](https://www.bing.com/search?q="https%3A%2F%2Fsujith2121-fastapi-enginow-ml-project-one-serving.hf.space%2Fpredict")  
+
+You can send a request using `curl` or any HTTP client:
+```bash
+curl -X POST "https://Sujith2121-fastapi-enginow-ml-project-one-serving.hf.space/predict" \
+     -H "Content-Type: application/json" \
+     -d '{"Age":25,"Gender":1,"AnnualIncome":30000,"NumberOfPurchases":2,"ProductCategory":0,"TimeSpentOnWebsite":60,"LoyaltyProgram":1,"DiscountsAvailed":0,"IncomeCategory":"Medium","AgeGroup":"Young Adult","TimeSpent Category":"High"}'
+```
+
+---
+
+### 🎨 Streamlit Frontend (Streamlit Cloud)
+A user-friendly frontend is deployed on Streamlit Cloud to interact with the backend API.  
+- **App URL:**  
+  [https://enginow-app-project-one.streamlit.app/](https://enginow-app-project-one.streamlit.app/)  
+
+Users can input customer details through the Streamlit UI, and predictions are fetched from the FastAPI backend in real time.
+
+---
+
+## ✅ Requirements
+```txt
+pandas
+numpy
+scikit-learn
+matplotlib
+seaborn
+joblib
+```
+
+---
+```
